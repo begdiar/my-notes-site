@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Мой сайт — Главная</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">МойСайт</a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link active">Главная</a>
+        <a href="notes.html" class="nav-link">Заметки</a>
+        <a href="account.html" class="nav-link">Аккаунт</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="hero">
+      <h1>Привет — добро пожаловать!</h1>
+      <p>Это простая демонстрация сайта с главной страницей и страницей заметок. Нажмите «Заметки», чтобы создавать и хранить записи прямо в браузере.</p>
+      <p><a class="btn" href="notes.html">Перейти в заметки</a></p>
+    </section>
+
+    <section class="features">
+      <article class="card">
+        <h3>Лёгкий дизайн</h3>
+        <p>Минималистичная верстка на HTML/CSS, адаптивная для мобильных устройств.</p>
+      </article>
+      <article class="card">
+        <h3>Личные заметки</h3>
+        <p>Хранение заметок локально — данные остаются в вашем браузере.</p>
+      </article>
+      <article class="card">
+        <h3>Просто начать</h3>
+        <p>Скопируйте файлы на диск или запустите через локальный сервер и используйте.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> МойСайт</small>
+    </div>
+  </footer>
+
+  <script>
+    // подставляем год в футере
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

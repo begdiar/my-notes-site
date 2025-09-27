@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Аккаунт</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">МойСайт</a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="notes.html" class="nav-link">Заметки</a>
+        <a href="account.html" class="nav-link active">Аккаунт</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2>Личный кабинет</h2>
+    <div id="accountInfo"></div>
+
+    <div class="account-actions">
+      <a href="notes.html" class="btn">Перейти в заметки</a>
+      <button onclick="logout()" class="btn">Выйти</button>
+    </div>
+  </main>
+
+  <script>
+    const user = localStorage.getItem("loggedInUser");
+
+    if (user) {
+      document.getElementById("accountInfo").textContent = "Вы вошли как: " + user;
+    } else {
+      document.getElementById("accountInfo").textContent = "Вы не авторизованы.";
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

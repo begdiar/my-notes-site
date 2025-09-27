@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Заметки</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* базовые стили для списка заметок + элементы управления */
+    ul { list-style: none; padding: 0; margin:0; }
+    li { 
+      background: #f4f4f4; 
+      margin: 8px 0; 
+      padding: 12px; 
+      border-radius: 8px; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .note-main {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .note-top {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+      margin-bottom:6px;
+    }
+    .note-title { font-weight:700; margin:0; font-size:1rem; }
+    .note-date { font-size:12px; color:#6b7280; white-space:nowrap; }
+    .note-text { color:#0f172a; white-space:pre-wrap; word-wrap:break-word; margin:6px 0 0 0; }
+    .note-actions { display:flex; gap:8px; align-items:center; }
+    .small-btn {
+      padding:6px 8px;
+      border-radius:8px;
+      border:1px solid #e6e9f0;
+      background:transparent;
+      cursor:pointer;
+      font-size:0.9rem;
+    }
+    .small-btn:hover { background:#efefef; }
+    .badge {
+      background:#eef2ff;
+      color:#3730a3;
+      padding:4px 8px;
+      border-radius:999px;
+      font-size:12px;
+    }
+
+    /* форма и контролы */
+    #controls { display:flex; flex-direction:column; gap:10px; margin-bottom:12px; }
+    #noteInput { width:100%; min-height:80px; padding:10px; border-radius:8px; border:1px solid #e6e9f0; resize:vertical; }
+    .row { display:flex; gap:8px; align-items:center; }
+    .row > * { flex: 1 1 auto; }
+    select, input[type="text"] { padding:8px; border-radius:8px; border:1px solid #e6e9f0; }
+    .btn { padding:10px 14px; border-radius:10px; background:#4f46e5; color:#fff; border:none; cursor:pointer; }
+    .btn-ghost { background:transparent; border:1px solid #e6e9f0; color:#374151; }
+    .controls-grid { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+
+    /* поиск и сортировка */
+    .search-box input { width:100%; padding:8px; border-radius:8px; border:1px solid #e6e9f0; }
+    .sort-buttons button { padding:8px 10px; border-radius:8px; border:1px solid #e6e9f0; background:transparent; cursor:pointer; }
+
+    /* misc */
+    #lockedSection { padding:20px; background:#fff4f4; border-radius:8px; border:1px solid #fde2e2; }
+    @media (max-width:600px) {
+      .note-top { flex-direction:column; align-items:flex-start; gap:6px; }
+      .row { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">МойСайт</a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="notes.html" class="nav-link active">Заметки</a>
+        <a href="account.html" class="nav-link">Аккаунт</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <h2 id="notesTitle">Заметки</h2>
+
+    <!-- Блок заметок (скрыт, если не вошли) -->
+    <section id="notesSection" style="display:none;">
+      <div id="controls">
+        <textarea id="noteInput" placeholder="Введите заметку..."></textarea>
+
+        <div class="controls-grid">
+          <!-- выбор категории -->
+          <select id="categorySelect" title="Выберите категорию"></select>
+
+          <!-- кнопка сохранить -->
+          <button id="saveBtn" class="btn">Сохранить</button>
+
+          <!-- сортировка -->
+          <div class="sort-buttons" style="display:flex; gap:6px;">
+            <button id="sortNew" class="small-btn">Сначала новые</button>
+            <button id="sortOld" class="small-btn">Сначала старые</button>
+          </div>
+        </div>
+
+        <!-- поиск -->
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Поиск по заметкам..." />
+        </div>
+
+        <!-- управление категориями -->
+        <div class="row" style="gap:8px;">
+          <input id="categoryInput" type="text" placeholder="Новая категория (название)" />
+          <button id="addCategoryBtn" class="btn-ghost">Добавить категорию</button>
+          <select id="filterSelect" title="Фильтр категорий" style="max-width:220px;">
+            <!-- автоматически заполняется -->
+          </select>
+        </div>
+      </div>
+
+      <ul id="notesList"></ul>
+
+      <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+        <button id="clearAllBtn" class="btn-ghost">Удалить все</button>
+        <button id="logoutBtn" class="btn-ghost">Выйти</button>
+      </div>
+    </section>
+
+    <!-- Блок для неавторизованных -->
+    <section id="lockedSection" style="display:none;">
+      <p>⚠ Чтобы просмотреть заметки, <a href="login.html">войдите в аккаунт</a>.</p>
+    </section>
+  </main>
+
+  <!-- подключаем логику -->
+  <script src="notes.js"></script>
+</body>
+</html>
